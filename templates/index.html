@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Inspection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>Live Inspection Dashboard</h1>
+        <div class="controls">
+            <a href="/download_csv" class="download-button">Download Report (CSV)</a>
+            <div class="status-indicator">
+                <div id="connection-dot" class="disconnected"></div>
+                <span id="connection-status">Connecting...</span>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="video-container">
+            <h2>Live Camera Feed</h2>
+            <img src="{{ url_for('video_feed') }}" width="100%">
+        </div>
+        <div class="info-container">
+            <h2>Operator Instructions</h2>
+            <div id="instruction-box">
+                <span id="instruction-label">CURRENT INSTRUCTION</span>
+                <span id="instruction-text">Initializing...</span>
+            </div>
+            <div id="part-id-box">
+                <span id="part-id-label">CURRENT PART ID</span>
+                <span id="part-id-text">N/A</span>
+            </div>
+            <div id="verdict-box">
+                <span id="verdict-text">---</span>
+            </div>
+            <h2 class="stats-header">Today's Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Inspected</span>
+                    <span id="total-inspected" class="stat-value">0</span>
+                </div>
+                <div class="stat-card passed">
+                    <span class="stat-label">Passed</span>
+                    <span id="total-passed" class="stat-value">0</span>
+                </div>
+                <div class="stat-card failed">
+                    <span class="stat-label">Failed</span>
+                    <span id="total-failed" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

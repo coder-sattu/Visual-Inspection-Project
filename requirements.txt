@@ -1,0 +1,9 @@
+Flask
+Flask-SocketIO
+python-dotenv
+opencv-python
+google-generativeai
+numpy
+pyzbar
+Pillow
+psycopg2-binary
